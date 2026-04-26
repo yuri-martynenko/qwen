@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Речевая аналитика - Дашборд</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .header-nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .icon-blue { background: #e3f2fd; color: #1976d2; }
+        .icon-green { background: #e8f5e9; color: #388e3c; }
+        .icon-orange { background: #fff3e0; color: #f57c00; }
+        .icon-red { background: #ffebee; color: #d32f2f; }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .kpi-trend {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend-up { color: #388e3c; }
+        .trend-down { color: #d32f2f; }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+
+        .btn-outline:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Chart Placeholder */
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Calls Table */
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 300px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Table Styles */
+        .calls-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .calls-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .calls-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .calls-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-success { background: #e8f5e9; color: #388e3c; }
+        .status-warning { background: #fff3e0; color: #f57c00; }
+        .status-danger { background: #ffebee; color: #d32f2f; }
+        .status-info { background: #e3f2fd; color: #1976d2; }
+
+        .sentiment-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sentiment-bar {
+            width: 100px;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .sentiment-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .sentiment-positive { background: linear-gradient(90deg, #667eea, #764ba2); }
+        .sentiment-neutral { background: #ffc107; }
+        .sentiment-negative { background: #f44336; }
+
+        .action-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar Filters */
+        .filters-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: #667eea;
+        }
+
+        /* Call Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .call-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+
+        .call-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .transcript-container {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .transcript-item:hover {
+            background: #f8f9fa;
+        }
+
+        .speaker-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .speaker-operator {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .speaker-client {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .transcript-content {
+            flex: 1;
+        }
+
+        .transcript-time {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .transcript-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .transcript-highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Analytics Scores */
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .score-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .score-excellent { color: #388e3c; }
+        .score-good { color: #1976d2; }
+        .score-average { color: #f57c00; }
+        .score-poor { color: #d32f2f; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 13px;
+            border-top: 1px solid #e9ecef;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🎙️ Речевая Аналитика</h1>
+        <nav class="header-nav">
+            <a href="#">Дашборд</a>
+            <a href="#">Звонки</a>
+            <a href="#">Аналитика</a>
+            <a href="#">Отчеты</a>
+            <a href="#">Настройки</a>
+        </nav>
+        <div class="user-info">
+            <span>Александр Петров</span>
+            <div class="avatar">АП</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Всего звонков</span>
+                    <div class="kpi-icon icon-blue">📞</div>
+                </div>
+                <div class="kpi-value">1,247</div>
+                <div class="kpi-trend trend-up">
+                    ↑ 12% к прошлой неделе
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Средняя оценка качества</span>
+                    <div class="kpi-icon icon-green">⭐</div>
+                </div>
+                <div class="kpi-value">4.2/5</div>
+                <div class="kpi-trend trend-up">
+                    ↑ 0.3 за месяц
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Позитивных разговоров</span>
+                    <div class="kpi-icon icon-orange">😊</div>
+                </div>
+                <div class="kpi-value">68%</div>
+                <div class="kpi-trend trend-down">
+                    ↓ 2% к прошлой неделе
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Критических ситуаций</span>
+                    <div class="kpi-icon icon-red">⚠️</div>
+                </div>
+                <div class="kpi-value">23</div>
+                <div class="kpi-trend trend-up">
+                    ↓ 5 за неделю
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Panel -->
+        <section class="filters-panel">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Период</label>
+                    <select>
+                        <option>За последние 7 дней</option>
+                        <option>За последние 30 дней</option>
+                        <option>За текущий месяц</option>
+                        <option>Произвольный период</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Оператор</label>
+                    <select>
+                        <option>Все операторы</option>
+                        <option>Иванова Мария</option>
+                        <option>Петров Сергей</option>
+                        <option>Сидоров Алексей</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Тип звонка</label>
+                    <select>
+                        <option>Все типы</option>
+                        <option>Входящие</option>
+                        <option>Исходящие</option>
+                        <option>Пропущенные</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Оценка качества</label>
+                    <select>
+                        <option>Любая</option>
+                        <option>Отлично (4.5-5)</option>
+                        <option>Хорошо (3.5-4.5)</option>
+                        <option>Требует внимания (&lt;3.5)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" style="width: 100%;">Применить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Динамика звонков</h3>
+                    <div class="chart-actions">
+                        <button class="btn btn-outline">День</button>
+                        <button class="btn btn-outline">Неделя</button>
+                        <button class="btn btn-outline">Месяц</button>
+                    </div>
+                </div>
+                <div class="chart-placeholder">
+                    📊 График: количество звонков по дням (интеграция с Chart.js/ECharts)
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Распределение оценок</h3>
+                </div>
+                <div class="chart-placeholder">
+                    🥧 Круговая диаграмма распределения тональности
+                </div>
+            </div>
+        </section>
+
+        <!-- Another Chart Row -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Топ триггерных фраз</h3>
+                </div>
+                <div class="chart-placeholder">
+                    📈 Столбчатая диаграмма частоты упоминаний ключевых фраз
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">KPI операторов</h3>
+                </div>
+                <div class="chart-placeholder">
+                    📊 Рейтинг операторов по качеству обслуживания
+                </div>
+            </div>
+        </section>
+
+        <!-- Calls Table -->
+        <section class="table-card">
+            <div class="table-header">
+                <h3 class="table-title">Последние звонки</h3>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Поиск по номеру, оператору...">
+                    <select class="filter-select">
+                        <option>Все статусы</option>
+                        <option>Обработан</option>
+                        <option>Требует проверки</option>
+                        <option>Критический</option>
+                    </select>
+                    <button class="btn btn-primary">Экспорт</button>
+                </div>
+            </div>
+
+            <table class="calls-table">
+                <thead>
+                    <tr>
+                        <th>Дата и время</th>
+                        <th>Номер клиента</th>
+                        <th>Оператор</th>
+                        <th>Длительность</th>
+                        <th>Тип</th>
+                        <th>Тональность</th>
+                        <th>Оценка</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15.01.2025 14:32</td>
+                        <td>+7 (999) 123-45-67</td>
+                        <td>Иванова М.</td>
+                        <td>4:23</td>
+                        <td>Входящий</td>
+                        <td>
+                            <div class="sentiment-score">
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill sentiment-positive" style="width: 85%"></div>
+                                </div>
+                                <span>Позитив</span>
+                            </div>
+                        </td>
+                        <td>4.8</td>
+                        <td><span class="status-badge status-success">Отлично</span></td>
+                        <td><a class="action-link">Просмотр</a></td>
+                    </tr>
+                    <tr>
+                        <td>15.01.2025 13:15</td>
+                        <td>+7 (999) 234-56-78</td>
+                        <td>Петров С.</td>
+                        <td>2:45</td>
+                        <td>Исходящий</td>
+                        <td>
+                            <div class="sentiment-score">
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill sentiment-neutral" style="width: 50%"></div>
+                                </div>
+                                <span>Нейтрально</span>
+                            </div>
+                        </td>
+                        <td>3.5</td>
+                        <td><span class="status-badge status-warning">Норма</span></td>
+                        <td><a class="action-link">Просмотр</a></td>
+                    </tr>
+                    <tr>
+                        <td>15.01.2025 12:08</td>
+                        <td>+7 (999) 345-67-89</td>
+                        <td>Сидоров А.</td>
+                        <td>8:12</td>
+                        <td>Входящий</td>
+                        <td>
+                            <div class="sentiment-score">
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill sentiment-negative" style="width: 25%"></div>
+                                </div>
+                                <span>Негатив</span>
+                            </div>
+                        </td>
+                        <td>2.1</td>
+                        <td><span class="status-badge status-danger">Критический</span></td>
+                        <td><a class="action-link">Просмотр</a></td>
+                    </tr>
+                    <tr>
+                        <td>15.01.2025 11:45</td>
+                        <td>+7 (999) 456-78-90</td>
+                        <td>Иванова М.</td>
+                        <td>5:30</td>
+                        <td>Входящий</td>
+                        <td>
+                            <div class="sentiment-score">
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill sentiment-positive" style="width: 90%"></div>
+                                </div>
+                                <span>Позитив</span>
+                            </div>
+                        </td>
+                        <td>4.9</td>
+                        <td><span class="status-badge status-success">Отлично</span></td>
+                        <td><a class="action-link">Просмотр</a></td>
+                    </tr>
+                    <tr>
+                        <td>15.01.2025 10:22</td>
+                        <td>+7 (999) 567-89-01</td>
+                        <td>Петров С.</td>
+                        <td>3:15</td>
+                        <td>Исходящий</td>
+                        <td>
+                            <div class="sentiment-score">
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill sentiment-positive" style="width: 75%"></div>
+                                </div>
+                                <span>Позитив</span>
+                            </div>
+                        </td>
+                        <td>4.2</td>
+                        <td><span class="status-badge status-info">Хорошо</span></td>
+                        <td><a class="action-link">Просмотр</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Call Detail Modal (Example) -->
+    <div class="modal-overlay" id="callModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Детали звонка #12345</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="call-detail-grid">
+                    <div class="call-info">
+                        <div class="info-row">
+                            <span class="info-label">Дата и время</span>
+                            <span class="info-value">15.01.2025 14:32</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Клиент</span>
+                            <span class="info-value">+7 (999) 123-45-67</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Оператор</span>
+                            <span class="info-value">Иванова Мария</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Длительность</span>
+                            <span class="info-value">4:23</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Тип звонка</span>
+                            <span class="info-value">Входящий</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Направление</span>
+                            <span class="info-value">Продажи</span>
+                        </div>
+
+                        <div class="scores-grid">
+                            <div class="score-card">
+                                <div class="score-value score-excellent">4.8</div>
+                                <div class="score-label">Общая оценка</div>
+                            </div>
+                            <div class="score-card">
+                                <div class="score-value score-good">85%</div>
+                                <div class="score-label">Тональность</div>
+                            </div>
+                            <div class="score-card">
+                                <div class="score-value score-excellent">92%</div>
+                                <div class="score-label">Скрипт</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">▶️ Воспроизвести аудио</button>
+                            <button class="btn btn-outline" style="width: 100%;">📥 Скачать отчет</button>
+                        </div>
+                    </div>
+
+                    <div class="transcript-container">
+                        <h4 style="margin-bottom: 16px;">Транскрипция разговора</h4>
+                        
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-operator">О</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:00 - 00:05</div>
+                                <div class="transcript-text">
+                                    Добрый день! Компания "Вектор", меня зовут Мария. Чем могу вам помочь?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-client">К</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:06 - 00:12</div>
+                                <div class="transcript-text">
+                                    Здравствуйте! Меня интересует информация о ваших услугах для бизнеса.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-operator">О</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:13 - 00:25</div>
+                                <div class="transcript-text">
+                                    Конечно! У нас есть несколько тарифных планов для бизнеса. Подскажите, какой размер вашей компании и какие задачи вы хотите решить?
+                                    <span class="transcript-highlight">[Триггер: выявление потребностей]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-client">К</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:26 - 00:35</div>
+                                <div class="transcript-text">
+                                    У нас небольшая команда, около 20 человек. Нам нужно организовать работу отдела продаж.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-operator">О</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:36 - 00:50</div>
+                                <div class="transcript-text">
+                                    Отлично! Для команды из 20 человек я бы рекомендовала наш тариф "Бизнес". Он включает CRM, телефонию и аналитику. 
+                                    <span class="transcript-highlight">[Триггер: презентация решения]</span>
+                                    Могу рассказать подробнее или назначить демонстрацию.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-client">К</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">00:51 - 01:00</div>
+                                <div class="transcript-text">
+                                    Да, давайте назначим демонстрацию на этой неделе. Какие у вас есть свободные слоты?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-item">
+                            <div class="speaker-avatar speaker-operator">О</div>
+                            <div class="transcript-content">
+                                <div class="transcript-time">01:01 - 01:15</div>
+                                <div class="transcript-text">
+                                    Прекрасно! У меня есть окна завтра в 14:00 или в четверг в 11:00. Какой вариант вам удобнее?
+                                    <span class="transcript-highlight">[Триггер: закрытие на встречу]</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2025 Система речевой аналитики. Все права защищены. | Версия 1.0.0
+    </footer>
+
+    <script>
+        // Пример интерактивности
+        document.querySelectorAll('.action-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('callModal').style.display = 'flex';
+            });
+        });
+
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            document.getElementById('callModal').style.display = 'none';
+        });
+
+        document.getElementById('callModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
